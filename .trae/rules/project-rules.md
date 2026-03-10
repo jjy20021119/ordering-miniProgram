@@ -1,0 +1,1 @@
+本项目是用vue2+uniapp+unicloud的框架开发的点餐微信小程序

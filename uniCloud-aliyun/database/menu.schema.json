@@ -1,0 +1,54 @@
+{
+  "bsonType": "object",
+  "required": ["name"],
+  "permission": {
+    "read": true,
+    "create": true,
+    "update": true,
+    "delete": true
+  },
+  "properties": {
+    "_id": {
+      "description": "ID，系统自动生成"
+    },
+    "name": {
+      "bsonType": "string",
+      "title": "菜品名称"
+    },
+    "price": {
+      "bsonType": ["double", "int", "long", "decimal", "string"],
+      "title": "价格"
+    },
+    "desc": {
+      "bsonType": "string",
+      "title": "描述"
+    },
+    "imageUrl": {
+      "bsonType": "string",
+      "title": "图片地址"
+    },
+    "videoLinks": {
+      "bsonType": "array",
+      "items": {
+        "bsonType": "string"
+      },
+      "title": "教程链接数组"
+    },
+    "categoryId": {
+      "bsonType": "string",
+      "title": "所属分类ID"
+    },
+    "category": {
+      "bsonType": "string",
+      "title": "所属分类名称"
+    },
+    "createdAt": {
+      "bsonType": "date",
+      "title": "创建时间"
+    },
+    "updatedAt": {
+      "bsonType": "date",
+      "title": "更新时间"
+    }
+  }
+}

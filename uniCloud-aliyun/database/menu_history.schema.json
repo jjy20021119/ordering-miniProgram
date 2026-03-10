@@ -1,0 +1,47 @@
+{
+  "bsonType": "object",
+  "required": ["date", "slot", "itemName"],
+  "permission": {
+    "read": true,
+    "create": true,
+    "update": true,
+    "delete": true
+  },
+  "properties": {
+    "_id": {
+      "description": "ID，系统自动生成"
+    },
+    "userId": {
+      "bsonType": "string",
+      "title": "身份ID（A/B，可选）"
+    },
+    "date": {
+      "bsonType": "string",
+      "title": "日期（YYYY-MM-DD）"
+    },
+    "slot": {
+      "bsonType": "string",
+      "title": "用餐时段（breakfast/lunch/dinner）"
+    },
+    "itemName": {
+      "bsonType": "string",
+      "title": "菜品名称"
+    },
+    "imageUrl": {
+      "bsonType": "string",
+      "title": "菜品图片地址"
+    },
+    "remark": {
+      "bsonType": "string",
+      "title": "备注信息"
+    },
+    "createdAt": {
+      "bsonType": "date",
+      "title": "创建时间"
+    },
+    "updatedAt": {
+      "bsonType": "date",
+      "title": "更新时间"
+    }
+  }
+}
