@@ -146,8 +146,8 @@ export default {
         .where({ userId: this.user })
         .limit(1)
         .get();
-      if (res.data && res.data.length) {
-        this.avatarUrl = res.data[0].avatarUrl || "";
+      if (res.result.data && res.result..length) {
+        this.avatarUrl = res.result.data[0].avatarUrl || "";
       } else {
         this.avatarUrl = "";
       }

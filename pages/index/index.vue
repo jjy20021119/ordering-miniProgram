@@ -71,7 +71,7 @@ export default {
         .limit(1)
         .get();
       this.identityAvatar =
-        res.data && res.data.length ? res.data[0].avatarUrl || "" : "";
+        res.result.data && res.result.data.length ? res.result.data[0].avatarUrl || "" : "";
     },
     goDineIn() {
       uni.setStorageSync("subCurrent", 0);

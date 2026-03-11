@@ -213,7 +213,7 @@ export default {
         console.log("menu.vue getCategories: fetching from cloud");
         const db = uniCloud.database();
         const res = await db.collection("categories").get();
-        let list = res.data || [];
+        let list = res.result.data || [];
         list = list.map((item) => ({
           ...item,
           createdAt: item.createdAt || item.createTime,
@@ -238,20 +238,20 @@ export default {
         }
       } catch (e) {
         console.error("menu.vue getCategories error", e);
-        const db = uniCloud.database();
+    /*    const db = uniCloud.database();
         const list = await this.ensureDefaultCategories(db);
         this.categories = list.map((it) => ({
           name: it.name,
           icon: it.icon || "",
           _id: it._id,
-        }));
+        })); */
       }
     },
     async loadMenus() {
       const db = uniCloud.database();
       const res = await db.collection("menu").get();
       // 适配数据为页面所需结构
-      this.menus = (res.data || []).map((d) => ({
+      this.menus = (res.result.data || []).map((d) => ({
         id: d._id,
         name: d.name,
         desc: d.desc || "",
@@ -278,7 +278,7 @@ export default {
         ),
       );
       const res = await db.collection("categories").get();
-      let list = res.data || [];
+      let list = res.result.data || [];
       list = list.map((item) => ({
         ...item,
         createdAt: item.createdAt || item.createTime,

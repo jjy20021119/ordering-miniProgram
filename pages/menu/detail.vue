@@ -51,8 +51,8 @@ export default {
     async fetch() {
       const db = uniCloud.database()
       const res = await db.collection('menu').doc(this.id).get()
-      if (res && res.data && res.data.length) {
-        this.item = res.data[0]
+      if (res && res.result.data && res.result.data.length) {
+        this.item = res.result.data[0]
       }
     },
     copy(text) {

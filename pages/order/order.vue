@@ -82,7 +82,7 @@ export default {
         .where(where)
         .orderBy("date desc")
         .get();
-      this.list = res.data || [];
+      this.list = res.result.data || [];
     },
     async remove(it) {
       const ok = await new Promise((resolve) => {

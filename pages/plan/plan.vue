@@ -210,8 +210,8 @@ export default {
         .where({ date: this.currentDateKey })
         .limit(1)
         .get();
-      if (res.data && res.data.length) {
-        this.planDoc = Object.assign({ notifications: [] }, res.data[0]);
+      if (res.result.data && res.result.data.length) {
+        this.planDoc = Object.assign({ notifications: [] }, res.result.data[0]);
       } else {
         this.planDoc = {
           date: this.currentDateKey,
@@ -227,7 +227,7 @@ export default {
       if (!this.$requireAdmin()) return;
       const db = uniCloud.database();
       const res = await db.collection("menu").get();
-      this.menuList = (res.data || []).map((i) => ({
+      this.menuList = (res.result.data || []).map((i) => ({
         _id: i._id,
         name: i.name,
         imageUrl: i.imageUrl || "",

@@ -87,7 +87,7 @@ export default {
           .collection("categories")
           .orderBy("createdAt", "desc")
           .get();
-        this.categories = res.data;
+        this.categories = res.result.data;
       } catch (err) {
         console.error("读取分类失败", err);
       }

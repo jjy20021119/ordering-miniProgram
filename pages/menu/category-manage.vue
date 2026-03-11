@@ -131,7 +131,7 @@ export default {
       try {
         const db = uniCloud.database();
         const res = await db.collection("categories").get();
-        let list = res.data || [];
+        let list = res.result.data || [];
         list = list.map((item) => ({
           ...item,
           createdAt: item.createdAt || item.createTime,
@@ -148,7 +148,7 @@ export default {
           updatedAt: new Date(),
         });
         const res = await db.collection("categories").get();
-        let list = res.data || [];
+        let list = res.result.data || [];
         list = list.map((item) => ({
           ...item,
           createdAt: item.createdAt || item.createTime,
